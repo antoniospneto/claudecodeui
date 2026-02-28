@@ -114,7 +114,8 @@ export async function validateWorkspacePath(requestedPath) {
     const resolvedWorkspaceRoot = await fs.realpath(WORKSPACES_ROOT);
 
     // Ensure the resolved path is contained within the allowed workspace root
-    if (!realPath.startsWith(resolvedWorkspaceRoot + path.sep) &&
+    const rootPrefix = resolvedWorkspaceRoot === '/' ? '/' : resolvedWorkspaceRoot + path.sep;
+    if (!realPath.startsWith(rootPrefix) &&
         realPath !== resolvedWorkspaceRoot) {
       return {
         valid: false,
